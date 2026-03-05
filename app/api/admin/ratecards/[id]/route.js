@@ -122,37 +122,71 @@ export async function DELETE(request, { params }) {
     try {
         const session = await getSession();
         if (!session?.user) {
+            console.error('DELETE rate card: Not authenticated');
             return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
         }
 
         const roleCheck = requireRole([ROLES.ADMIN])(session.user);
         if (!roleCheck.allowed) {
+            console.error('DELETE rate card: Forbidden -', roleCheck.reason);
             return NextResponse.json({ error: roleCheck.reason }, { status: 403 });
         }
 
         await connectToDatabase();
 
         const { id } = await params;
+        console.log('DELETE rate card request for ID:', id);
+        
         const ratecard = await RateCard.findOne({ id });
-
         if (!ratecard) {
+            console.error('DELETE rate card: Not found -', id);
             return NextResponse.json({ error: 'Rate card not found' }, { status: 404 });
         }
 
-        // Soft delete - archive instead of delete
-        await RateCard.findOneAndUpdate({ id }, { status: 'EXPIRED' });
+        // Check if this is a permanent delete or archive (default is archive for backward compatibility)
+        let body = {};
+        try {
+            body = await request.json();
+        } catch (e) {
+            console.log('DELETE rate card: No JSON body provided, defaulting to archive');
+        }
+        
+        const permanent = body.permanent === true;
+        console.log('DELETE rate card: permanent =', permanent);
 
-        // Audit trail
-        await db.createAuditTrailEntry({
-            invoice_id: null,
-            username: session.user.name || session.user.email,
-            action: 'RATE_CARD_ARCHIVED',
-            details: `Archived rate card: ${ratecard.name}`
-        });
+        if (permanent) {
+            // Hard delete - permanently remove from database
+            console.log('DELETE rate card: Permanently deleting', ratecard.name);
+            await RateCard.deleteOne({ id });
 
-        return NextResponse.json({ success: true, message: 'Rate card archived' });
+            // Audit trail
+            await db.createAuditTrailEntry({
+                invoice_id: null,
+                username: session.user.name || session.user.email,
+                action: 'RATE_CARD_DELETED',
+                details: `Permanently deleted rate card: ${ratecard.name}`
+            });
+
+            console.log('DELETE rate card: Successfully deleted');
+            return NextResponse.json({ success: true, message: 'Rate card deleted permanently' });
+        } else {
+            // Soft delete - archive instead of delete
+            console.log('DELETE rate card: Archiving', ratecard.name);
+            await RateCard.findOneAndUpdate({ id }, { status: 'EXPIRED' });
+
+            // Audit trail
+            await db.createAuditTrailEntry({
+                invoice_id: null,
+                username: session.user.name || session.user.email,
+                action: 'RATE_CARD_ARCHIVED',
+                details: `Archived rate card: ${ratecard.name}`
+            });
+
+            console.log('DELETE rate card: Successfully archived');
+            return NextResponse.json({ success: true, message: 'Rate card archived' });
+        }
     } catch (error) {
-        console.error('Error archiving rate card:', error);
-        return NextResponse.json({ error: 'Failed to archive rate card' }, { status: 500 });
+        console.error('Error deleting/archiving rate card:', error);
+        return NextResponse.json({ error: error.message || 'Failed to delete rate card' }, { status: 500 });
     }
 }

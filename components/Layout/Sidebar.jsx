@@ -44,13 +44,18 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
     } catch (_) { }
   }, []);
 
-  // Fetch unread messages count
+  // Fetch unread messages count from the role-appropriate endpoint
   useEffect(() => {
     if (!user) return;
 
     const fetchUnread = async () => {
       try {
-        const res = await fetch('/api/pm/messages?type=inbox', { cache: 'no-store' });
+        const role = getNormalizedRole(user);
+        let endpoint = '/api/pm/messages?type=inbox';
+        if (role === ROLES.DEPARTMENT_HEAD) endpoint = '/api/dept-head/messages?type=inbox';
+        else if (role === ROLES.DIVISIONAL_HEAD) endpoint = '/api/div-head/messages?type=inbox';
+
+        const res = await fetch(endpoint, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           setUnreadCount(data.unreadCount || 0);
@@ -113,8 +118,9 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
 
       if (item.name === 'Messages') {
         if (role === ROLES.ADMIN) return { ...item, path: '/admin/messages' };
-        if ([ROLES.PROJECT_MANAGER, ROLES.VENDOR,
-        ROLES.DEPARTMENT_HEAD, ROLES.DIVISIONAL_HEAD].includes(role)) {
+        if (role === ROLES.DEPARTMENT_HEAD) return { ...item, path: '/dept-head/messages' };
+        if (role === ROLES.DIVISIONAL_HEAD) return { ...item, path: '/div-head/messages' };
+        if ([ROLES.PROJECT_MANAGER, ROLES.VENDOR].includes(role)) {
           return { ...item, path: '/pm/messages' };
         }
       }

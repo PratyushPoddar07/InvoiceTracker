@@ -48,7 +48,7 @@ export async function GET(request) {
         // Additional security: Verify user can only see messages they're involved in
         // This ensures Vendors cannot see messages between other Vendors and PMs
         const messages = await Message.find(query).sort({ created_at: -1 });
-        
+
         // Filter to ensure user is either sender or recipient (defensive security)
         const filteredMessages = messages.filter(msg =>
             msg.senderId === session.user.id || msg.recipientId === session.user.id
@@ -118,21 +118,27 @@ export async function POST(request) {
         // 2. Enforce allowed communication paths
         let flowAllowed = false;
 
-        // Paths involving PM (Central hub)
-        if (userRole === ROLES.PROJECT_MANAGER) {
-            // PM can message Vendors and Finance Users
-            if ([ROLES.VENDOR, ROLES.FINANCE_USER].includes(recipientRole)) flowAllowed = true;
-        } else if (recipientRole === ROLES.PROJECT_MANAGER) {
-            // Vendors and Finance Users can message PMs
-            if ([ROLES.VENDOR, ROLES.FINANCE_USER].includes(userRole)) flowAllowed = true;
+        // Block sending TO Admin — Admin is read-only
+        if (recipientRole === ROLES.ADMIN) {
+            return NextResponse.json({
+                error: 'Messages cannot be sent to Admin. Admin is read-only.'
+            }, { status: 403 });
         }
 
-        // Admin paths (Can message anyone)
+        // PM can message Vendors, Finance Users, and Department Heads
+        if (userRole === ROLES.PROJECT_MANAGER) {
+            if ([ROLES.VENDOR, ROLES.FINANCE_USER, ROLES.DEPARTMENT_HEAD].includes(recipientRole)) flowAllowed = true;
+        } else if (recipientRole === ROLES.PROJECT_MANAGER) {
+            // Vendors, Finance Users, and Department Heads can message PMs
+            if ([ROLES.VENDOR, ROLES.FINANCE_USER, ROLES.DEPARTMENT_HEAD].includes(userRole)) flowAllowed = true;
+        }
+
+        // Admin paths (Can message anyone except Admin receives nothing)
         if (userRole === ROLES.ADMIN) flowAllowed = true;
 
         if (!flowAllowed) {
             return NextResponse.json({
-                error: `Communication not allowed between ${userRole} and ${recipientRole}. Only PM <-> Vendor and PM <-> Finance User flows are permitted.`
+                error: `Communication not allowed between ${userRole} and ${recipientRole}.`
             }, { status: 403 });
         }
 

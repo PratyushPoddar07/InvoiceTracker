@@ -122,10 +122,42 @@ export default function RateCardManagementPage() {
     const handleArchive = async (card) => {
         if (!confirm(`Archive rate card "${card.name}"?`)) return;
         try {
-            const res = await fetch(`/api/admin/ratecards/${card.id}`, { method: 'DELETE' });
+            const res = await fetch(`/api/admin/ratecards/${card.id}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ permanent: false })
+            });
             if (!res.ok) throw new Error('Failed to archive');
             fetchRatecards();
         } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    const handleDelete = async (card) => {
+        const confirmed = confirm(`Permanently delete rate card "${card.name}"? This action cannot be undone.`);
+        console.log('Delete confirmation:', confirmed);
+
+        if (!confirmed) {
+            console.log('Delete cancelled by user');
+            return;
+        }
+
+        try {
+            console.log('Attempting to delete rate card:', card.id);
+            const res = await fetch(`/api/admin/ratecards/${card.id}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ permanent: true })
+            });
+
+            const data = await res.json();
+            console.log('Delete response:', res.status, data);
+
+            if (!res.ok) throw new Error(data.error || 'Failed to delete');
+            fetchRatecards();
+        } catch (err) {
+            console.error('Delete error:', err);
             setError(err.message);
         }
     };
@@ -188,7 +220,7 @@ export default function RateCardManagementPage() {
     ];
 
     return (
-        <div className="px-4 sm:px-8 py-6 sm:py-8 min-h-screen">
+        <div className="py-6 sm:py-8 min-h-screen">
             <PageHeader
                 title="Rate Management"
                 subtitle="Standardize vendor service rates"
@@ -196,7 +228,7 @@ export default function RateCardManagementPage() {
                 accent="purple"
             />
 
-            <div className="max-w-7xl mx-auto px-4 md:px-6 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 {/* Stats Bar */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     {statCards.map((stat, i) => (
@@ -360,22 +392,28 @@ export default function RateCardManagementPage() {
                                         </div>
 
                                         {/* Card Footer */}
-                                        <div className="p-5 pt-4 mt-auto">
-                                            <div className="flex gap-2.5">
+                                        <div className="p-4 pt-3 mt-auto">
+                                            <div className="flex gap-2">
                                                 <button
                                                     onClick={() => openEditModal(card)}
-                                                    className="flex-1 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-indigo-600 bg-indigo-50/80 border border-indigo-100 rounded-xl hover:bg-indigo-100 hover:border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-2"
+                                                    className="flex-1 px-2 py-2 text-[9px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50/80 border border-indigo-100 rounded-xl hover:bg-indigo-100 hover:border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
                                                 >
-                                                    <Icon name="Edit3" size={13} /> Edit
+                                                    <Icon name="Edit3" size={12} /> Edit
                                                 </button>
                                                 {card.status !== 'EXPIRED' && (
                                                     <button
                                                         onClick={() => handleArchive(card)}
-                                                        className="flex-1 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-rose-600 bg-rose-50/80 border border-rose-100 rounded-xl hover:bg-rose-100 hover:border-rose-200 active:scale-95 transition-all flex items-center justify-center gap-2"
+                                                        className="flex-1 px-2 py-2 text-[9px] font-black uppercase tracking-wider text-amber-600 bg-amber-50/80 border border-amber-100 rounded-xl hover:bg-amber-100 hover:border-amber-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
                                                     >
-                                                        <Icon name="Archive" size={13} /> Archive
+                                                        <Icon name="Archive" size={12} /> Archive
                                                     </button>
                                                 )}
+                                                <button
+                                                    onClick={() => handleDelete(card)}
+                                                    className="flex-1 px-2 py-2 text-[9px] font-black uppercase tracking-wider text-red-600 bg-red-50/80 border border-red-100 rounded-xl hover:bg-red-100 hover:border-red-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                                                >
+                                                    <Icon name="Trash2" size={12} /> Delete
+                                                </button>
                                             </div>
                                         </div>
                                     </div>

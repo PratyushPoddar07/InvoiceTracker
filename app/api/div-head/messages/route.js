@@ -95,12 +95,19 @@ export async function POST(request) {
             return NextResponse.json({ error: 'Recipient not found' }, { status: 404 });
         }
 
-        // Div Head can message: Dept Heads, Admins
+        // Block sending TO Admin — Admin is read-only
         const recipientRole = getNormalizedRole(recipient);
-        const allowedRecipients = [ROLES.DEPARTMENT_HEAD, ROLES.ADMIN];
+        if (recipientRole === ROLES.ADMIN) {
+            return NextResponse.json({
+                error: 'Messages cannot be sent to Admin. Admin is read-only.'
+            }, { status: 403 });
+        }
+
+        // Div Head can message: Dept Heads only
+        const allowedRecipients = [ROLES.DEPARTMENT_HEAD];
         if (!allowedRecipients.includes(recipientRole)) {
             return NextResponse.json({
-                error: `Divisional Head can only message Department Heads or Admins.`
+                error: `Divisional Head can only message Department Heads.`
             }, { status: 403 });
         }
 

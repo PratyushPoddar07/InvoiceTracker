@@ -137,7 +137,7 @@ export default function PMMessagesPage() {
                         ? 'Communicate with project managers'
                         : role === ROLES.FINANCE_USER
                             ? 'Communicate with project managers'
-                        : 'Communicate with vendors and department heads'
+                            : 'Communicate with vendors and department heads'
                 }
                 icon="Mail"
                 accent="purple"
@@ -295,7 +295,7 @@ export default function PMMessagesPage() {
                                             >
                                                 <option value="">Select Recipient</option>
 
-                                                {/* PM and Admin View: Show Vendors and FUs */}
+                                                {/* PM and Admin View */}
                                                 {[ROLES.PROJECT_MANAGER, ROLES.ADMIN].includes(role) && (
                                                     <>
                                                         {recipients.filter(r => r.type === 'Vendor').length > 0 && (
@@ -305,8 +305,15 @@ export default function PMMessagesPage() {
                                                                 ))}
                                                             </optgroup>
                                                         )}
-                                                        {recipients.filter(r => r.type === 'FU').length > 0 && (
+                                                        {recipients.filter(r => r.type === 'DeptHead').length > 0 && (
                                                             <optgroup label="Department Heads">
+                                                                {recipients.filter(r => r.type === 'DeptHead').map(r => (
+                                                                    <option key={r.id} value={r.id}>{r.name}</option>
+                                                                ))}
+                                                            </optgroup>
+                                                        )}
+                                                        {recipients.filter(r => r.type === 'FU').length > 0 && (
+                                                            <optgroup label="Finance Users">
                                                                 {recipients.filter(r => r.type === 'FU').map(r => (
                                                                     <option key={r.id} value={r.id}>{r.name}</option>
                                                                 ))}
