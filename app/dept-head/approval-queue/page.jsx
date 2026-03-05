@@ -145,7 +145,7 @@ export default function DeptHeadApprovalQueuePage() {
 
     const fetchPmDocs = async (invoiceId) => {
         try {
-            const res = await fetch(`/api/pm/documents?invoiceId=${invoiceId}&type=non-invoice&uploadedByRole=PM`, { cache: 'no-store' });
+            const res = await fetch(`/api/pm/documents?invoiceId=${invoiceId}&uploadedByRole=PM`, { cache: 'no-store' });
             const data = await res.json();
             setPmUploadedDocs(res.ok ? (data.documents || []) : []);
         } catch { setPmUploadedDocs([]); }

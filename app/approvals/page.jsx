@@ -266,21 +266,18 @@ function AdminApprovalsContent() {
       if (pmRes.ok) {
         const seen = new Set();
         const deduped = (pmData.documents || [])
-          .filter(d => d.type !== 'INVOICE')
           .filter(d => { const k = `${d.type}|${d.fileName}`; if (seen.has(k)) return false; seen.add(k); return true; });
         setPmDocs(deduped);
       }
       if (deptRes.ok) {
         const seen = new Set();
         const deduped = (deptData.documents || [])
-          .filter(d => d.type !== 'INVOICE')
           .filter(d => { const k = `${d.type}|${d.fileName}`; if (seen.has(k)) return false; seen.add(k); return true; });
         setDeptDocs(deduped);
       }
       if (divRes.ok) {
         const seen = new Set();
         const deduped = (divData.documents || [])
-          .filter(d => d.type !== 'INVOICE')
           .filter(d => { const k = `${d.type}|${d.fileName}`; if (seen.has(k)) return false; seen.add(k); return true; });
         setDivDocs(deduped);
       }
