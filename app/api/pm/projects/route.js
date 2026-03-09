@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import Project from '@/models/Project';
+import { Project } from '@/models/Admin';
 import { getSession } from '@/lib/auth';
 import { requireRole, getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';

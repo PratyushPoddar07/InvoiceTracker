@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import User from '@/models/User';
-import Otp from '@/models/Otp';
+import Users from '@/models/Users';
+import { Otp } from '@/models/Internal';
 import bcrypt from 'bcryptjs';
 
 /**
@@ -43,7 +43,7 @@ export async function POST(request) {
         }
 
         // 2. Find user
-        const user = await User.findOne({ email: email.trim().toLowerCase() });
+        const user = await Users.findOne({ email: email.trim().toLowerCase() });
         if (!user) {
             return NextResponse.json({ error: 'User account not found' }, { status: 404 });
         }

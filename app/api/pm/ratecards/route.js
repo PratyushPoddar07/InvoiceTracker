@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 import connectToDatabase from '@/lib/mongodb';
-import RateCard from '@/models/RateCard';
-import Project from '@/models/Project';
+import { RateCard, Project } from '@/models/Admin';
 import { getSession } from '@/lib/auth';
 import { requireRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';

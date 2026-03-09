@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/server-auth';
 import connectToDatabase from '@/lib/mongodb';
-import DocumentUpload from '@/models/DocumentUpload';
+import { DocumentUpload } from '@/models/Internal';
 
 export const dynamic = 'force-dynamic';
 

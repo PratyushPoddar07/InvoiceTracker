@@ -4,8 +4,8 @@ import { db } from '@/lib/db';
 import { ROLES } from '@/constants/roles';
 import connectToDatabase from '@/lib/mongodb';
 
-import DocumentUpload from '@/models/DocumentUpload';
-import RateCard from '@/models/RateCard';
+import { DocumentUpload } from '@/models/Internal';
+import { RateCard } from '@/models/Admin';
 
 // Helper to log to DB for production debugging
 const logToDb = async (level, message, details = {}) => {

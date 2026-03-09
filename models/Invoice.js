@@ -1,4 +1,41 @@
 import mongoose from 'mongoose';
+import { getInternalDb } from '../lib/mongodb';
+
+/**
+ * Invoice Model - invoices collection in internal_data database
+ */
+
+// Helper to create a lazy model that always uses the correct connection
+function createModelProxy(modelName, schema) {
+    const dummy = function () { };
+    // Register schema on default mongoose so it's available as fallback
+    if (!mongoose.models[modelName]) {
+        mongoose.model(modelName, schema);
+    }
+    return new Proxy(dummy, {
+        get(target, prop) {
+            if (prop === 'schema') return schema;
+            const db = getInternalDb();
+            if (db) {
+                const model = db.models[modelName] || db.model(modelName, schema);
+                const val = model[prop];
+                return typeof val === 'function' ? val.bind(model) : val;
+            }
+            // Fallback to default mongoose model if connection isn't ready
+            const model = mongoose.models[modelName];
+            const val = model[prop];
+            return typeof val === 'function' ? val.bind(model) : val;
+        },
+        construct(target, args) {
+            const db = getInternalDb();
+            if (db) {
+                const model = db.models[modelName] || db.model(modelName, schema);
+                return new model(...args);
+            }
+            return new (mongoose.models[modelName])(...args);
+        }
+    });
+}
 
 const ApprovalSchema = new mongoose.Schema({
     status: { type: String, enum: ['PENDING', 'APPROVED', 'REJECTED', 'INFO_REQUESTED'], default: 'PENDING' },
@@ -117,7 +154,10 @@ const InvoiceSchema = new mongoose.Schema({
     hilReview: { type: HILReviewSchema, default: () => ({}) },
     documents: [InvoiceDocumentSchema],
     auditTrail: [AuditLogSchema],  // Comprehensive audit trail for all workflow actions
-}, { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } });
+}, {
+    timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
+    collection: 'invoices'
+});
 
 // Indexes for efficient queries
 InvoiceSchema.index({ status: 1 });
@@ -138,5 +178,6 @@ InvoiceSchema.index({ 'hilReview.status': 1 });
 InvoiceSchema.index({ 'auditTrail.timestamp': -1 });
 InvoiceSchema.index({ 'auditTrail.actorId': 1 });
 
-export default mongoose.models.Invoice || mongoose.model('Invoice', InvoiceSchema);
+// Export proxy instead of static model
+export default createModelProxy('Invoice', InvoiceSchema);
 

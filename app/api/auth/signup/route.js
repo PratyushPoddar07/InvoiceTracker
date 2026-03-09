@@ -60,7 +60,18 @@ export async function POST(request) {
         };
 
         const savedUser = await db.createUser(newUser);
-        const sessionUser = { ...savedUser, vendorId: savedUser.vendorId ?? vendorId };
+
+        // Build a plain, JSON-serializable session object.
+        // Mongoose documents contain non-serializable types (e.g., special arrays)
+        // that cause DataCloneError when passed to SignJWT.
+        const sessionUser = {
+            id: savedUser.id,
+            name: savedUser.name,
+            email: savedUser.email,
+            role: savedUser.role,
+            vendorId: savedUser.vendorId ?? vendorId,
+            isActive: savedUser.isActive !== false,
+        };
 
         // Start session (include vendorId so vendor portal can show vendorCode)
         await login(sessionUser);

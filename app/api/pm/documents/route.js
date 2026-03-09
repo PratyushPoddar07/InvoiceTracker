@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import DocumentUpload from '@/models/DocumentUpload';
-import User from '@/models/User';
+import { DocumentUpload } from '@/models/Internal';
+import Users from '@/models/Users';
 import { getSession } from '@/lib/auth';
 import { requireRole, checkPermission, getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
@@ -20,11 +20,11 @@ import { buildVisibilityQuery } from '@/lib/document-visibility';
 async function getAccessibleProjectIds(userId) {
     try {
         // Get the user's assigned projects
-        const user = await User.findOne({ id: userId });
+        const user = await Users.findOne({ id: userId });
         const assignedProjectIds = user?.assignedProjects || [];
 
         // Check for projects delegated TO this user
-        const delegators = await User.find({
+        const delegators = await Users.find({
             delegatedTo: userId,
             delegationExpiresAt: { $gt: new Date() }
         });

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/server-auth';
 import { ROLES } from '@/constants/roles';
-import Project from '@/models/Project';
-import User from '@/models/User';
+import { Project } from '@/models/Admin';
+import User from '@/models/Users';
 import connectToDatabase from '@/lib/mongodb';
 
 export const dynamic = 'force-dynamic';

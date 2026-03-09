@@ -3,7 +3,7 @@ import { getCurrentUser } from '@/lib/server-auth';
 import { ROLES } from '@/constants/roles';
 import { db } from '@/lib/db';
 import connectToDatabase from '@/lib/mongodb';
-import Vendor from '@/models/Vendor';
+import { Vendor } from '@/models/Admin';
 
 export const dynamic = 'force-dynamic';
 

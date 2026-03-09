@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import User from '@/models/User';
-import Otp from '@/models/Otp';
+import Users from '@/models/Users';
+import { Otp } from '@/models/Internal';
 import { sendStatusNotification, sendEmailAndLog } from '@/lib/notifications';
 
 /**
@@ -19,7 +19,7 @@ export async function POST(request) {
         await connectToDatabase();
 
         // Check if user exists (Strict RBAC: Only registered users can login)
-        const user = await User.findOne({ email: email.trim().toLowerCase() });
+        const user = await Users.findOne({ email: email.trim().toLowerCase() });
         if (!user) {
             // User does not exist - do not send OTP
             return NextResponse.json({

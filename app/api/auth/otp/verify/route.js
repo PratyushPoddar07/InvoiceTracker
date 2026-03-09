@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import User from '@/models/User';
-import Otp from '@/models/Otp';
+import Users from '@/models/Users';
+import { Otp } from '@/models/Internal';
 import { login } from '@/lib/auth';
 
 /**
@@ -30,7 +30,7 @@ export async function POST(request) {
         }
 
         // Check if user exists (Should exist correctly due to request flow)
-        const user = await User.findOne({ email: email.trim().toLowerCase() });
+        const user = await Users.findOne({ email: email.trim().toLowerCase() });
 
         if (!user) {
             return NextResponse.json({ error: 'User account not found' }, { status: 404 });
@@ -46,7 +46,7 @@ export async function POST(request) {
         // Generate session with normalized role
         const { getNormalizedRole: normalize } = await import('@/constants/roles');
         const normalizedRole = normalize({ role: user.role });
- 
+
         const sessionUser = {
             id: user.id,
             name: user.name,

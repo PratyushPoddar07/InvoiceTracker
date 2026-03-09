@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
-import DocumentUpload from '@/models/DocumentUpload';
+import { DocumentUpload } from '@/models/Internal';
 import path from 'path';
 import fs from 'fs/promises';
 import * as XLSX from 'xlsx';

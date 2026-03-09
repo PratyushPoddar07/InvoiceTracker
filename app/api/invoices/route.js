@@ -6,7 +6,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { getNormalizedRole, ROLES } from '@/constants/roles';
 import { INVOICE_STATUS } from '@/lib/invoice-workflow';
-import DocumentUpload from '@/models/DocumentUpload';
+import { DocumentUpload } from '@/models/Internal';
 import { v4 as uuidv4 } from 'uuid';
 
 export const dynamic = 'force-dynamic';

@@ -4,8 +4,8 @@ import { requireRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
 import { db } from '@/lib/db';
 import connectToDatabase from '@/lib/mongodb';
-import User from '@/models/User';
-import Vendor from '@/models/Vendor';
+import Users from '@/models/Users';
+import { Vendor } from '@/models/Admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +28,7 @@ export async function POST() {
 
         await connectToDatabase();
 
-        const vendorUsers = await User.find({ role: ROLES.VENDOR, $or: [{ vendorId: null }, { vendorId: { $exists: false } }] }).lean();
+        const vendorUsers = await Users.find({ role: ROLES.VENDOR, $or: [{ vendorId: null }, { vendorId: { $exists: false } }] }).lean();
         const created = [];
         const skipped = [];
 

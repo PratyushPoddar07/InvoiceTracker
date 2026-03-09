@@ -51,6 +51,11 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
     const fetchUnread = async () => {
       try {
         const role = getNormalizedRole(user);
+        if (role === ROLES.ADMIN) {
+          setUnreadCount(0);
+          return;
+        }
+
         let endpoint = '/api/pm/messages?type=inbox';
         if (role === ROLES.DEPARTMENT_HEAD) endpoint = '/api/dept-head/messages?type=inbox';
         else if (role === ROLES.DIVISIONAL_HEAD) endpoint = '/api/div-head/messages?type=inbox';

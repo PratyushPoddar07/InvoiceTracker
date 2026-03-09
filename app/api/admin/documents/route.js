@@ -5,8 +5,8 @@ import { getCurrentUser } from '@/lib/server-auth';
 import { ROLES } from '@/constants/roles';
 import connectDB from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
-import DocumentUpload from '@/models/DocumentUpload';
-import User from '@/models/User';
+import { DocumentUpload } from '@/models/Internal';
+import Users from '@/models/Users';
 import { buildVisibilityQuery } from '@/lib/document-visibility';
 
 export async function GET() {
@@ -41,7 +41,7 @@ export async function GET() {
         ]);
 
         // Fetch user details
-        const users = await User.find({ id: { $in: Array.from(userIds) } })
+        const users = await Users.find({ id: { $in: Array.from(userIds) } })
             .select('id name email role')
             .lean();
 

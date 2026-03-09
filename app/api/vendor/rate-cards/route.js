@@ -4,7 +4,7 @@ import { ROLES } from '@/constants/roles';
 import { requireRole } from '@/lib/rbac';
 import { db } from '@/lib/db';
 import connectToDatabase from '@/lib/mongodb';
-import RateCard from '@/models/RateCard';
+import { RateCard } from '@/models/Admin';
 
 export const dynamic = 'force-dynamic';
 

@@ -4,7 +4,7 @@ import { getSession } from '@/lib/auth';
 import { requireRole, checkPermission, getNormalizedRole } from '@/lib/rbac';
 import { sendStatusNotification } from '@/lib/notifications';
 import { ROLES } from '@/constants/roles';
-import Message from '@/models/Message';
+import { Message } from '@/models/Internal';
 import { v4 as uuidv4 } from 'uuid';
 import connectToDatabase from '@/lib/mongodb';
 import {

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
-import DocumentUpload from '@/models/DocumentUpload';
-import RateCard from '@/models/RateCard';
+import { DocumentUpload, Message } from '@/models/Internal';
+import { RateCard } from '@/models/Admin';
 import { getSession } from '@/lib/auth';
 import { requireRole, getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
@@ -363,7 +363,6 @@ export async function POST(request) {
                 const msgId = uuidv4();
                 const invoiceLabel = invoiceNumber || invoiceId.slice(0, 8);
                 await connectToDatabase();
-                const Message = (await import('@/models/Message')).default;
                 await Message.create({
                     id: msgId,
                     invoiceId: invoiceId,
@@ -391,7 +390,6 @@ export async function POST(request) {
                 const msgId = uuidv4();
                 const invoiceLabel = invoiceNumber || invoiceId.slice(0, 8);
                 await connectToDatabase();
-                const Message = (await import('@/models/Message')).default;
                 await Message.create({
                     id: msgId,
                     invoiceId: invoiceId,

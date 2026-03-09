@@ -6,7 +6,7 @@ import { sendStatusNotification } from '@/lib/notifications';
 import { ROLES, getNormalizedRole } from '@/constants/roles';
 import { v4 as uuidv4 } from 'uuid';
 import connectToDatabase from '@/lib/mongodb';
-import DocumentUpload from '@/models/DocumentUpload';
+import { DocumentUpload } from '@/models/Internal';
 
 // Helper to log to DB for production debugging
 const logToDb = async (level, message, details = {}) => {

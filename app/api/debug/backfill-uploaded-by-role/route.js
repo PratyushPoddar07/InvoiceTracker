@@ -3,8 +3,8 @@ import { getSession } from '@/lib/auth';
 import { getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
 import connectToDatabase from '@/lib/mongodb';
-import DocumentUpload from '@/models/DocumentUpload';
-import User from '@/models/User';
+import { DocumentUpload } from '@/models/Internal';
+import Users from '@/models/Users';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,7 +64,7 @@ export async function POST(request) {
 
             // Use cache
             if (!(doc.uploadedBy in userRoleCache)) {
-                const user = await User.findOne({ id: doc.uploadedBy }).lean().select('id name role');
+                const user = await Users.findOne({ id: doc.uploadedBy }).lean().select('id name role');
                 if (user) {
                     userRoleCache[doc.uploadedBy] = getNormalizedRole(user);
                 } else {

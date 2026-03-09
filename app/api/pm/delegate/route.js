@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { getNormalizedRole } from '@/lib/rbac';
 import { getCurrentUser } from '@/lib/server-auth';
 import { ROLES } from '@/constants/roles';
-import User from '@/models/User';
+import Users from '@/models/Users';
 import connectToDatabase from '@/lib/mongodb';
 
 export const dynamic = 'force-dynamic';
@@ -19,11 +19,11 @@ export async function GET() {
         await connectToDatabase();
 
         // Fetch current delegation status
-        const currentUserData = await User.findOne({ id: user.id }, 'delegatedTo delegationExpiresAt');
+        const currentUserData = await Users.findOne({ id: user.id }, 'delegatedTo delegationExpiresAt');
 
         // Fetch eligible delegates (e.g. Finance Users or Admins)
         // For simplicity, let's allow Finance Users
-        const financeUsers = await User.find({ role: ROLES.FINANCE_USER }, 'id name email');
+        const financeUsers = await Users.find({ role: ROLES.FINANCE_USER }, 'id name email');
 
         return NextResponse.json({
             delegates: financeUsers,
@@ -52,7 +52,7 @@ export async function POST(request) {
         if (!delegateUserId) {
             // Remove delegation if empty
             await connectToDatabase();
-            await User.updateOne(
+            await Users.updateOne(
                 { id: user.id },
                 { $unset: { delegatedTo: "", delegationExpiresAt: "" } }
             );
@@ -63,7 +63,7 @@ export async function POST(request) {
         expiresAt.setDate(expiresAt.getDate() + parseInt(durationDays));
 
         await connectToDatabase();
-        await User.updateOne(
+        await Users.updateOne(
             { id: user.id },
             {
                 delegatedTo: delegateUserId,

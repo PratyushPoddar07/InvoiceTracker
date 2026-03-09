@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/server-auth';
 import { ROLES } from '@/constants/roles';
-import Project from '@/models/Project';
+import { Project } from '@/models/Admin';
 import connectToDatabase from '@/lib/mongodb';
 
 export const dynamic = 'force-dynamic';

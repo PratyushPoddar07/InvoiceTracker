@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth';
 import connectToDatabase from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
-import User from '@/models/User';
+import Users from '@/models/Users';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,14 +26,14 @@ export async function GET(request) {
         const pmId = searchParams.get('pmId');  // optional: specific PM to check
 
         // 1. Get all PMs and their managedBy
-        const allPMs = await User.find({ role: { $in: ['PM', 'Project Manager', 'project manager'] } })
+        const allPMs = await Users.find({ role: { $in: ['PM', 'Project Manager', 'project manager'] } })
             .lean()
             .select('id name role managedBy email');
 
         const pmResults = await Promise.all(allPMs.map(async (pm) => {
             let manager = null;
             if (pm.managedBy) {
-                manager = await User.findOne({ id: pm.managedBy }).lean().select('id name role');
+                manager = await Users.findOne({ id: pm.managedBy }).lean().select('id name role');
             }
             return {
                 pm_id: pm.id,
@@ -58,11 +58,11 @@ export async function GET(request) {
             let fuName = null;
             let pmName = null;
             if (inv.assignedFinanceUser) {
-                const fu = await User.findOne({ id: inv.assignedFinanceUser }).lean().select('name role');
+                const fu = await Users.findOne({ id: inv.assignedFinanceUser }).lean().select('name role');
                 fuName = fu ? `${fu.name} (${fu.role})` : 'NOT FOUND in DB';
             }
             if (inv.assignedPM) {
-                const pm = await User.findOne({ id: inv.assignedPM }).lean().select('name managedBy');
+                const pm = await Users.findOne({ id: inv.assignedPM }).lean().select('name managedBy');
                 pmName = pm?.name || 'NOT FOUND';
             }
             return {
@@ -80,7 +80,7 @@ export async function GET(request) {
         }));
 
         // 3. Get all Finance Users for reference
-        const allFUs = await User.find({ role: { $in: ['Finance User', 'finance user', 'Finance_User'] } })
+        const allFUs = await Users.find({ role: { $in: ['Finance User', 'finance user', 'Finance_User'] } })
             .lean()
             .select('id name role email');
 

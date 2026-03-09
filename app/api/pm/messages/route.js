@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
-import Message from '@/models/Message';
+import { Message } from '@/models/Internal';
 import { getSession } from '@/lib/auth';
 import { requireRole, getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
@@ -17,7 +17,7 @@ export async function GET(request) {
             return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
         }
 
-        const roleCheck = requireRole([ROLES.PROJECT_MANAGER, ROLES.VENDOR])(session.user);
+        const roleCheck = requireRole([ROLES.PROJECT_MANAGER, ROLES.VENDOR, ROLES.ADMIN])(session.user);
         if (!roleCheck.allowed) {
             return NextResponse.json({ error: roleCheck.reason }, { status: 403 });
         }

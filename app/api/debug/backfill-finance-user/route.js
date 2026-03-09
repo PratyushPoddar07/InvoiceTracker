@@ -4,7 +4,7 @@ import { getNormalizedRole } from '@/lib/rbac';
 import { ROLES } from '@/constants/roles';
 import connectToDatabase from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
-import User from '@/models/User';
+import Users from '@/models/Users';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,9 +49,9 @@ export async function POST(request) {
 
             // Use cache
             if (!(inv.assignedPM in pmFuCache)) {
-                const pm = await User.findOne({ id: inv.assignedPM }).lean().select('id name managedBy');
+                const pm = await Users.findOne({ id: inv.assignedPM }).lean().select('id name managedBy');
                 if (pm?.managedBy) {
-                    const manager = await User.findOne({ id: pm.managedBy }).lean().select('id name role');
+                    const manager = await Users.findOne({ id: pm.managedBy }).lean().select('id name role');
                     const managerRole = manager ? getNormalizedRole(manager) : null;
                     pmFuCache[inv.assignedPM] = (managerRole === ROLES.FINANCE_USER) ? manager : null;
                 } else {
