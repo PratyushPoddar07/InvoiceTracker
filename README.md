@@ -131,6 +131,7 @@ The Invoice Tracker is a web application built with Next.js that enables organiz
     "mindee": "^5.0.0-alpha2"
   }
 }
+
 ```
 
 ---
