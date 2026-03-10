@@ -1080,21 +1080,21 @@ function VendorPortalContent() {
             {/* Document viewer modal (refined for better handling) */}
             <AnimatePresence>
                 {(viewerInvoiceId || viewerDocUrl) && (
-                    <div className="fixed inset-0 z- flex items-center justify-center p-4">
+                    <div className="fixed inset-0 z-200 flex items-center justify-center p-4">
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-md"
+                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-md z-210"
                             onClick={() => { setViewerInvoiceId(null); setViewerDocUrl(null); setViewerDocName(null); }}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl sm:rounded-[3rem] shadow-2xl overflow-hidden z- flex flex-col max-h-[90vh] border border-white dark:border-slate-800"
+                            className="relative bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl sm:rounded-[3rem] shadow-2xl overflow-y-auto z-220 flex flex-col max-h-[90vh] border border-white dark:border-slate-800"
                         >
-                            <div className="flex flex-col sm:flex-row items-center justify-between px-6 sm:px-8 py-5 sm:py-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 gap-4">
+                            <div className="flex flex-col sm:flex-row items-center justify-between px-6 sm:px-8 py-5 sm:py-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 gap-4 relative">
                                 <div className="flex items-center gap-4 w-full sm:w-auto">
                                     <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-200 dark:shadow-teal-900/40 shrink-0">
                                         <Icon name="FileText" size={20} />
@@ -1106,7 +1106,7 @@ function VendorPortalContent() {
                                         <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-0.5">Secure Document Access</p>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-2 w-full sm:w-auto justify-end sm:justify-start">
+                                <div className="flex items-center gap-2 w-full sm:w-auto justify-end sm:justify-start z-230">
                                     <a
                                         href={viewerDocUrl || `/api/invoices/${viewerInvoiceId}/file`}
                                         download
@@ -1117,7 +1117,8 @@ function VendorPortalContent() {
                                     <button
                                         type="button"
                                         onClick={() => { setViewerInvoiceId(null); setViewerDocUrl(null); setViewerDocName(null); }}
-                                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors bg-slate-100 dark:bg-slate-800"
+                                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors bg-slate-100 dark:bg-slate-800 z-240"
+                                        style={{ position: 'relative', zIndex: 240 }}
                                     >
                                         <Icon name="X" size={18} />
                                     </button>
