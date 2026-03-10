@@ -394,12 +394,14 @@ export default function RateCardManagementPage() {
                                         {/* Card Footer */}
                                         <div className="p-4 pt-3 mt-auto">
                                             <div className="flex gap-2">
-                                                <button
-                                                    onClick={() => openEditModal(card)}
-                                                    className="flex-1 px-2 py-2 text-[9px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50/80 border border-indigo-100 rounded-xl hover:bg-indigo-100 hover:border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-                                                >
-                                                    <Icon name="Edit3" size={12} /> Edit
-                                                </button>
+                                                {card.status !== 'EXPIRED' && (
+                                                    <button
+                                                        onClick={() => openEditModal(card)}
+                                                        className="flex-1 px-2 py-2 text-[9px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50/80 border border-indigo-100 rounded-xl hover:bg-indigo-100 hover:border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                                                    >
+                                                        <Icon name="Edit3" size={12} /> Edit
+                                                    </button>
+                                                )}
                                                 {card.status !== 'EXPIRED' && (
                                                     <button
                                                         onClick={() => handleArchive(card)}

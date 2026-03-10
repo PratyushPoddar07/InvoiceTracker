@@ -10,7 +10,6 @@ import { APP_VERSION } from "@/lib/version";
 import { useAuth } from "@/context/AuthContext";
 import { canSeeMenuItem, ROLES, getNormalizedRole } from "@/constants/roles";
 
-import ThemeToggle from "@/components/Layout/ThemeToggle";
 
 const SIDEBAR_COLLAPSED_KEY = "invoiceflow-sidebar-collapsed";
 
@@ -278,10 +277,9 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
             })}
           </nav>
 
-          {/* Footer: Theme Toggle + Version + Online Status */}
+          {/* Footer: Version + Online Status */}
           <div className="shrink-0 mt-auto pt-4 border-t border-gray-200/30 dark:border-gray-700/30">
             <div className={clsx("flex items-center", collapsed ? "flex-col gap-2 px-0" : "justify-between px-2 gap-2")}>
-              <ThemeToggle size={16} />
               {!collapsed && <span className="text-xs font-mono text-gray-400 dark:text-gray-500">v{APP_VERSION}</span>}
               <div className="w-2 h-2 rounded-full bg-success/60 animate-pulse shrink-0" title="System Online" />
             </div>
