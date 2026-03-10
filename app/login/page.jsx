@@ -144,11 +144,11 @@ export default function LoginPage() {
     const loadingState = isLoading || authLoading;
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC]">
+        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC] dark:bg-slate-900">
             {/* Dynamic Background */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 rounded-full blur-[120px] animate-pulse delay-1000" />
+                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 dark:bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
             </div>
 
             <motion.div
@@ -157,7 +157,7 @@ export default function LoginPage() {
                 transition={{ duration: 0.5 }}
                 className="relative z-10 w-full max-w-md p-8"
             >
-                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 backdrop-blur-xl bg-white/40">
+                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 dark:border-slate-700/50 backdrop-blur-xl bg-white/40 dark:bg-slate-800/60">
 
                     <div className="text-center mb-8">
                         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-linear-to-tr from-primary to-accent mb-4 shadow-lg shadow-primary/30">
@@ -203,7 +203,7 @@ export default function LoginPage() {
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
+                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                                     placeholder="name@company.com"
                                     disabled={loadingState || (isOtpMode && otpSent)}
                                 />
@@ -224,7 +224,7 @@ export default function LoginPage() {
                                         type={showPassword ? "text" : "password"}
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="input w-full pl-11 pr-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
+                                        className="input w-full pl-11 pr-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                                         placeholder="••••••••"
                                         disabled={loadingState}
                                     />
@@ -262,7 +262,7 @@ export default function LoginPage() {
                                             type="text"
                                             value={otpCode}
                                             onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 tracking-widest font-mono text-lg"
+                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 tracking-widest font-mono text-lg"
                                             placeholder="123456"
                                             disabled={loadingState}
                                             autoFocus

@@ -32,11 +32,11 @@ export default function SignupPage() {
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC]">
+        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC] dark:bg-slate-900">
             {/* Dynamic Background */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 rounded-full blur-[120px] animate-pulse delay-1000" />
+                <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 dark:bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
             </div>
 
             <motion.div
@@ -45,7 +45,7 @@ export default function SignupPage() {
                 transition={{ duration: 0.5 }}
                 className="relative z-10 w-full max-w-md p-8"
             >
-                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 backdrop-blur-xl bg-white/40">
+                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 dark:border-slate-700/50 backdrop-blur-xl bg-white/40 dark:bg-slate-800/60">
 
                     <div className="text-center mb-8">
                         <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-accent">
@@ -69,7 +69,7 @@ export default function SignupPage() {
                                     type="text"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
+                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                                     placeholder="John Doe"
                                 />
                             </div>
@@ -83,7 +83,7 @@ export default function SignupPage() {
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
+                                    className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                                     placeholder="name@company.com"
                                 />
                             </div>
@@ -97,7 +97,7 @@ export default function SignupPage() {
                                     type={showPassword ? "text" : "password"}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="input w-full pl-11 pr-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white focus:bg-slate-800 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
+                                    className="input w-full pl-11 pr-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                                     placeholder="Create a strong password"
                                 />
                                 <button
@@ -112,7 +112,7 @@ export default function SignupPage() {
                             </div>
                         </div>
 
-                        <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-100 text-sm text-blue-700">
+                        <div className="bg-blue-50/50 dark:bg-blue-900/30 rounded-xl p-4 border border-blue-100 dark:border-blue-800 text-sm text-blue-700 dark:text-blue-300">
                             <p className="flex gap-2">
                                 <Icon name="Info" size={18} className="shrink-0 mt-0.5" />
                                 <span>

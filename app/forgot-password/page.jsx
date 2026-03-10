@@ -118,11 +118,11 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC]">
+        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#F8F9FC] dark:bg-slate-900">
             {/* Dynamic Background */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 rounded-full blur-[120px] animate-pulse delay-1000" />
+                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-200/30 dark:bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
             </div>
 
             <motion.div
@@ -131,7 +131,7 @@ export default function ForgotPasswordPage() {
                 transition={{ duration: 0.5 }}
                 className="relative z-10 w-full max-w-md p-8"
             >
-                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 backdrop-blur-xl bg-white/40">
+                <div className="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 dark:border-slate-700/50 backdrop-blur-xl bg-white/40 dark:bg-slate-800/60">
 
                     <div className="text-center mb-8">
                         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-linear-to-tr from-primary to-accent mb-4 shadow-lg shadow-primary/30">
@@ -140,7 +140,7 @@ export default function ForgotPasswordPage() {
                         <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-accent">
                             {stage === 'EMAIL' ? 'Forgot Password?' : 'Reset Password'}
                         </h1>
-                        <p className="text-gray-500 mt-2">
+                        <p className="text-gray-500 dark:text-slate-400 mt-2">
                             {stage === 'EMAIL'
                                 ? 'No worries, we\'ll send you reset instructions.'
                                 : 'Enter the code sent to your email.'}
@@ -164,14 +164,14 @@ export default function ForgotPasswordPage() {
                                 )}
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-gray-900 ml-1">Email</label>
+                                    <label className="text-sm font-semibold text-gray-900 dark:text-slate-50 ml-1">Email</label>
                                     <div className="relative">
-                                        <Icon name="Mail" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                        <Icon name="Mail" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
                                         <input
                                             type="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="input w-full pl-11 bg-white/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 placeholder:text-gray-500"
+                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 dark:text-slate-50 placeholder:text-gray-500 dark:placeholder:text-slate-400"
                                             placeholder="name@company.com"
                                             disabled={isLoading}
                                         />
@@ -207,16 +207,16 @@ export default function ForgotPasswordPage() {
                                     </div>
                                 )}
                                 {success && (
-                                    <div className="bg-green-100/50 text-green-600 text-sm p-3 rounded-xl text-center font-medium">
+                                    <div className="bg-green-100/50 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm p-3 rounded-xl text-center font-medium">
                                         <p>{success}</p>
                                     </div>
                                 )}
 
                                 <div className="space-y-1">
                                     <div className="flex justify-between items-center">
-                                        <label className="text-sm font-semibold text-gray-900 ml-1">Reset Code</label>
+                                        <label className="text-sm font-semibold text-gray-900 dark:text-slate-50 ml-1">Reset Code</label>
                                         {otpTimer > 0 ? (
-                                            <span className="text-xs text-gray-400">Resend in {otpTimer}s</span>
+                                            <span className="text-xs text-gray-400 dark:text-slate-600">Resend in {otpTimer}s</span>
                                         ) : (
                                             <button type="button" onClick={handleRequestOtp} className="text-xs text-primary font-bold hover:underline">
                                                 Resend
@@ -224,12 +224,12 @@ export default function ForgotPasswordPage() {
                                         )}
                                     </div>
                                     <div className="relative">
-                                        <Icon name="Key" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                        <Icon name="Key" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
                                         <input
                                             type="text"
                                             value={otp}
                                             onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                            className="input w-full pl-11 bg-white/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 placeholder:text-gray-500 tracking-widest font-mono"
+                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 dark:text-slate-50 placeholder:text-gray-500 dark:placeholder:text-slate-400 tracking-widest font-mono"
                                             placeholder="123456"
                                             disabled={isLoading}
                                         />
@@ -237,14 +237,14 @@ export default function ForgotPasswordPage() {
                                 </div>
 
                                 <div className="space-y-1">
-                                    <label className="text-sm font-semibold text-gray-900 ml-1">New Password</label>
+                                    <label className="text-sm font-semibold text-gray-900 dark:text-slate-50 ml-1">New Password</label>
                                     <div className="relative">
-                                        <Icon name="Lock" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                        <Icon name="Lock" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
                                         <input
                                             type="password"
                                             value={newPassword}
                                             onChange={(e) => setNewPassword(e.target.value)}
-                                            className="input w-full pl-11 bg-white/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 placeholder:text-gray-500"
+                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 dark:text-slate-50 placeholder:text-gray-500 dark:placeholder:text-slate-400"
                                             placeholder="••••••••"
                                             disabled={isLoading}
                                         />
@@ -252,14 +252,14 @@ export default function ForgotPasswordPage() {
                                 </div>
 
                                 <div className="space-y-1">
-                                    <label className="text-sm font-semibold text-gray-900 ml-1">Confirm New Password</label>
+                                    <label className="text-sm font-semibold text-gray-900 dark:text-slate-50 ml-1">Confirm New Password</label>
                                     <div className="relative">
-                                        <Icon name="Lock" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                        <Icon name="Lock" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
                                         <input
                                             type="password"
                                             value={confirmPassword}
                                             onChange={(e) => setConfirmPassword(e.target.value)}
-                                            className="input w-full pl-11 bg-white/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 placeholder:text-gray-500"
+                                            className="input w-full pl-11 bg-white/50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-600 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-primary/20 rounded-xl transition-all text-gray-900 dark:text-slate-50 placeholder:text-gray-500 dark:placeholder:text-slate-400"
                                             placeholder="••••••••"
                                             disabled={isLoading}
                                         />
@@ -277,7 +277,7 @@ export default function ForgotPasswordPage() {
                                 <button
                                     type="button"
                                     onClick={() => setStage('EMAIL')}
-                                    className="text-xs text-gray-500 hover:text-gray-700 block mx-auto py-1"
+                                    className="text-xs text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 block mx-auto py-1"
                                 >
                                     Change Email?
                                 </button>
@@ -286,7 +286,7 @@ export default function ForgotPasswordPage() {
                     </AnimatePresence>
 
                     <div className="mt-8 text-center">
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-500 dark:text-slate-400">
                             Remembered your password?{" "}
                             <Link href="/login" className="text-primary font-bold hover:underline">
                                 Sign in
