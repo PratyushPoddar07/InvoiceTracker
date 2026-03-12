@@ -283,150 +283,150 @@ export default function DeptHeadApprovalQueuePage() {
     };
 
     return (
-        <div className="flex flex-col lg:flex-row h-full min-h-[calc(100vh-64px)] gap-0">
+        <div className="space-y-5 pb-10">
             {/* â”€â”€â”€ Left Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-            <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${drawerOpen ? 'lg:max-w-[55%]' : ''}`}>
-                <div className="p-4 sm:p-6 space-y-5 flex-1 overflow-y-auto">
-                    {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Dept Head Approval Queue</h1>
-                            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Review and action invoices forwarded from Project Managers</p>
-                        </div>
-                        <button onClick={fetchInvoices} className="flex items-center gap-2 px-3 py-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all text-sm font-medium">
-                            <Icon name="RefreshCw" size={15} className={loading ? 'animate-spin' : ''} />
-                            Refresh
-                        </button>
+            <div className="p-4 sm:p-6 space-y-5 flex-1 overflow-y-auto">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Dept Head Approval Queue</h1>
+                        <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Review and action invoices forwarded from Project Managers</p>
                     </div>
+                    <button onClick={fetchInvoices} className="flex items-center gap-2 px-3 py-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all text-sm font-medium">
+                        <Icon name="RefreshCw" size={15} className={loading ? 'animate-spin' : ''} />
+                        Refresh
+                    </button>
+                </div>
 
-                    <AnimatePresence>
-                        {error && (
-                            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                                className="flex items-center gap-3 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm font-medium">
-                                <Icon name="AlertCircle" size={18} />
-                                <span className="flex-1">{error}</span>
-                                <button onClick={() => setError(null)} className="w-6 h-6 rounded-lg hover:bg-rose-100 flex items-center justify-center">
-                                    <Icon name="X" size={14} />
-                                </button>
-                            </motion.div>
-                        )}
-                        {successMsg && (
-                            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                                className="flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
-                                <Icon name="CheckCircle2" size={18} />
-                                <span className="flex-1">{successMsg}</span>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                <AnimatePresence>
+                    {error && (
+                        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                            className="flex items-center gap-3 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm font-medium">
+                            <Icon name="AlertCircle" size={18} />
+                            <span className="flex-1">{error}</span>
+                            <button onClick={() => setError(null)} className="w-6 h-6 rounded-lg hover:bg-rose-100 flex items-center justify-center">
+                                <Icon name="X" size={14} />
+                            </button>
+                        </motion.div>
+                    )}
+                    {successMsg && (
+                        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                            className="flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
+                            <Icon name="CheckCircle2" size={18} />
+                            <span className="flex-1">{successMsg}</span>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
 
-                    {/* Tabs */}
-                    <div className="flex gap-2 p-1.5 bg-slate-100/80 rounded-2xl w-fit">
-                        {TABS.map(tab => {
-                            const isActive = activeTab === tab.key;
-                            const tc = TAB_COLORS[tab.color];
-                            const count = tabs[tab.key]?.length || 0;
+                {/* Tabs */}
+                <div className="flex gap-2 p-1.5 bg-slate-100/80 rounded-2xl w-fit">
+                    {TABS.map(tab => {
+                        const isActive = activeTab === tab.key;
+                        const tc = TAB_COLORS[tab.color];
+                        const count = tabs[tab.key]?.length || 0;
+                        return (
+                            <button key={tab.key} onClick={() => setActiveTab(tab.key)}
+                                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all ${isActive ? tc.active : 'text-slate-500 hover:text-slate-700'}`}>
+                                <Icon name={tab.icon} size={14} />
+                                <span className="hidden sm:inline">{tab.label}</span>
+                                <span className={`min-w-[20px] h-5 px-1.5 rounded-md text-[10px] font-black flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : `${tc.badge}`}`}>
+                                    {count}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Invoice List */}
+                {loading ? (
+                    <div className="flex flex-col items-center justify-center py-24">
+                        <div className="w-10 h-10 border-[3px] border-teal-200 border-t-teal-600 rounded-full animate-spin mb-4" />
+                        <p className="text-sm font-medium text-slate-400">Loading invoices...</p>
+                    </div>
+                ) : visibleInvoices.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-24 text-slate-400">
+                        <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                            <Icon name="Inbox" size={28} className="text-slate-300" />
+                        </div>
+                        <p className="text-sm font-semibold text-slate-500">No invoices found</p>
+                        <p className="text-xs text-slate-400 mt-1">
+                            {activeTab === 'pending' ? 'No invoices pending your review' : `No ${activeTab} invoices`}
+                        </p>
+                    </div>
+                ) : (
+                    <div className="space-y-2.5">
+                        {visibleInvoices.map((inv, i) => {
+                            const sc = getStatus(inv.status);
+                            const pmSc = PM_STATUS_MAP[inv.pmApproval?.status] || PM_STATUS_MAP.PENDING;
+                            const isOpen = reviewInvoice?.id === inv.id && drawerOpen;
                             return (
-                                <button key={tab.key} onClick={() => setActiveTab(tab.key)}
-                                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all ${isActive ? tc.active : 'text-slate-500 hover:text-slate-700'}`}>
-                                    <Icon name={tab.icon} size={14} />
-                                    <span className="hidden sm:inline">{tab.label}</span>
-                                    <span className={`min-w-[20px] h-5 px-1.5 rounded-md text-[10px] font-black flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : `${tc.badge}`}`}>
-                                        {count}
-                                    </span>
-                                </button>
+                                <motion.div key={inv.id}
+                                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.03, type: 'spring', stiffness: 300, damping: 28 }}
+                                    onClick={() => openDrawer(inv)}
+                                    className={`group rounded-2xl border bg-white p-4 cursor-pointer transition-all hover:shadow-md ${isOpen ? 'border-teal-300 shadow-md ring-1 ring-teal-200' : 'border-slate-100 hover:border-slate-200'}`}
+                                >
+                                    <div className="flex items-start gap-3">
+                                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/60 flex items-center justify-center text-teal-600 font-black text-xs shrink-0">
+                                            {inv.vendorName?.substring(0, 2).toUpperCase() || 'NA'}
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <div className="flex items-start justify-between gap-2 mb-2">
+                                                <div className="min-w-0">
+                                                    <p className="text-sm font-bold text-slate-800 truncate">{inv.invoiceNumber || inv.id?.slice(0, 8)}</p>
+                                                    <p className="text-[11px] text-slate-400 truncate">
+                                                        {inv.vendorCode && <span className="font-mono text-teal-500 font-semibold mr-1">{inv.vendorCode}</span>}
+                                                        {inv.vendorName || 'Unknown Vendor'} Â· {fmtDate(inv.date)}
+                                                    </p>
+                                                </div>
+                                                <div className="text-right shrink-0">
+                                                    <p className="text-sm font-black text-slate-800">{fmt(inv.amount)}</p>
+                                                    <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-lg mt-0.5 ${sc.bg} ${sc.text}`}>
+                                                        <span className={`w-1.5 h-1.5 rounded-full ${sc.dot}`} />
+                                                        {sc.label}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center justify-between gap-3 mt-2">
+                                                <div className="flex items-center gap-1.5">
+                                                    <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-lg ${pmSc.bg} ${pmSc.text}`}>
+                                                        <span className={`w-1.5 h-1.5 rounded-full ${pmSc.dot}`} />
+                                                        PM: {pmSc.label}
+                                                    </span>
+                                                    <LifecycleProgressTracker
+                                                        invoice={inv}
+                                                        options={{
+                                                            className: "rounded-xl border border-slate-200 dark:border-slate-800",
+                                                            showConnectorLines: true,
+                                                            highlightActive: true,
+                                                            showProgressBar: true,
+                                                            compact: false
+                                                        }}
+                                                    />
+                                                </div>
+                                                <Icon name="ChevronRight" size={14} className="text-slate-300 group-hover:text-teal-500 transition-colors" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </motion.div>
                             );
                         })}
                     </div>
-
-                    {/* Invoice List */}
-                    {loading ? (
-                        <div className="flex flex-col items-center justify-center py-24">
-                            <div className="w-10 h-10 border-[3px] border-teal-200 border-t-teal-600 rounded-full animate-spin mb-4" />
-                            <p className="text-sm font-medium text-slate-400">Loading invoices...</p>
-                        </div>
-                    ) : visibleInvoices.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-24 text-slate-400">
-                            <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                                <Icon name="Inbox" size={28} className="text-slate-300" />
-                            </div>
-                            <p className="text-sm font-semibold text-slate-500">No invoices found</p>
-                            <p className="text-xs text-slate-400 mt-1">
-                                {activeTab === 'pending' ? 'No invoices pending your review' : `No ${activeTab} invoices`}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="space-y-2.5">
-                            {visibleInvoices.map((inv, i) => {
-                                const sc = getStatus(inv.status);
-                                const pmSc = PM_STATUS_MAP[inv.pmApproval?.status] || PM_STATUS_MAP.PENDING;
-                                const isOpen = reviewInvoice?.id === inv.id && drawerOpen;
-                                return (
-                                    <motion.div key={inv.id}
-                                        initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: i * 0.03, type: 'spring', stiffness: 300, damping: 28 }}
-                                        onClick={() => openDrawer(inv)}
-                                        className={`group rounded-2xl border bg-white p-4 cursor-pointer transition-all hover:shadow-md ${isOpen ? 'border-teal-300 shadow-md ring-1 ring-teal-200' : 'border-slate-100 hover:border-slate-200'}`}
-                                    >
-                                        <div className="flex items-start gap-3">
-                                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/60 flex items-center justify-center text-teal-600 font-black text-xs shrink-0">
-                                                {inv.vendorName?.substring(0, 2).toUpperCase() || 'NA'}
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-start justify-between gap-2 mb-2">
-                                                    <div className="min-w-0">
-                                                        <p className="text-sm font-bold text-slate-800 truncate">{inv.invoiceNumber || inv.id?.slice(0, 8)}</p>
-                                                        <p className="text-[11px] text-slate-400 truncate">
-                                                            {inv.vendorCode && <span className="font-mono text-teal-500 font-semibold mr-1">{inv.vendorCode}</span>}
-                                                            {inv.vendorName || 'Unknown Vendor'} Â· {fmtDate(inv.date)}
-                                                        </p>
-                                                    </div>
-                                                    <div className="text-right shrink-0">
-                                                        <p className="text-sm font-black text-slate-800">{fmt(inv.amount)}</p>
-                                                        <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-lg mt-0.5 ${sc.bg} ${sc.text}`}>
-                                                            <span className={`w-1.5 h-1.5 rounded-full ${sc.dot}`} />
-                                                            {sc.label}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <div className="flex items-center justify-between gap-3 mt-2">
-                                                    <div className="flex items-center gap-1.5">
-                                                        <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-lg ${pmSc.bg} ${pmSc.text}`}>
-                                                            <span className={`w-1.5 h-1.5 rounded-full ${pmSc.dot}`} />
-                                                            PM: {pmSc.label}
-                                                        </span>
-                                                        <LifecycleProgressTracker
-                                                            invoice={inv}
-                                                            options={{
-                                                                className: "rounded-xl border border-slate-200 dark:border-slate-800",
-                                                                showConnectorLines: true,
-                                                                highlightActive: true,
-                                                                showProgressBar: true,
-                                                                compact: false
-                                                            }}
-                                                        />
-                                                    </div>
-                                                    <Icon name="ChevronRight" size={14} className="text-slate-300 group-hover:text-teal-500 transition-colors" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                );
-                            })}
-                        </div>
-                    )}
-                </div>
+                )}
             </div>
 
             {/* â”€â”€â”€ Review Drawer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
             <AnimatePresence>
                 {drawerOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm flex items-end lg:relative lg:inset-auto lg:bg-transparent lg:backdrop-blur-none lg:flex-none"
-                        onClick={(e) => { if (e.target === e.currentTarget) closeDrawer(); }}
-                    >
-                        <div className="w-full max-h-[92vh] lg:max-h-full lg:h-full lg:w-[520px] xl:w-[580px] bg-white lg:border-l border-slate-200 rounded-t-3xl lg:rounded-none overflow-y-auto flex flex-col shadow-2xl lg:shadow-none">
+                    <>
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                            onClick={closeDrawer}
+                            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40" />
+
+                        <motion.div
+                            initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
+                            transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+                            className="fixed top-0 right-0 h-full w-full max-w-2xl bg-slate-50 shadow-2xl z-50 flex flex-col overflow-hidden">
                             {/* Drawer Header */}
                             <div className="sticky top-0 z-10 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                                 <div>
@@ -443,7 +443,7 @@ export default function DeptHeadApprovalQueuePage() {
                                     <div className="w-8 h-8 border-[3px] border-teal-200 border-t-teal-600 rounded-full animate-spin" />
                                 </div>
                             ) : reviewInvoice ? (
-                                <div className="flex-1 p-5 space-y-4">
+                                <div className="flex-1 overflow-y-auto p-5 space-y-4">
                                     {/* Invoice Details */}
                                     <Section title="Invoice Details" icon="FileText" accent="teal">
                                         <div className="grid grid-cols-2 gap-4">
@@ -690,10 +690,11 @@ export default function DeptHeadApprovalQueuePage() {
                                             </div>
                                         )}
 
+
                                 </div>
                             ) : null}
-                        </div>
-                    </motion.div>
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
 
