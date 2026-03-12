@@ -220,92 +220,71 @@ export default function DeptHeadDashboardPage() {
                                         exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                                         className="overflow-hidden"
                                     >
-                                        <div className="hidden sm:block overflow-x-auto">
-                                            <table className="w-full">
-                                                <thead>
-                                                    <tr className="text-[10px] text-slate-400 uppercase tracking-widest bg-white">
-                                                        <th className="font-bold py-3 pl-5 text-left">Invoice / Vendor</th>
-                                                        <th className="font-bold py-3 text-left">Amount</th>
-                                                        <th className="font-bold py-3 text-left">Date</th>
-                                                        <th className="font-bold py-3 text-left">Status</th>
-                                                        <th className="font-bold py-3 text-left">PM Approval</th>
-                                                        <th className="font-bold py-3 text-left">Lifecycle Progress</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {loading ? (
-                                                        <tr><td colSpan={6} className="py-16 text-center">
-                                                            <div className="flex flex-col items-center gap-3">
-                                                                <div className="w-8 h-8 border-3 border-teal-200 border-t-teal-600 rounded-full animate-spin" />
-                                                                <p className="text-xs text-slate-400 font-medium">Loading invoices...</p>
-                                                            </div>
-                                                        </td></tr>
-                                                    ) : recentInvoices.length > 0 ? (
-                                                        recentInvoices.map((inv) => {
-                                                            const sc = getStatus(inv.status);
-                                                            const pmSc = inv.pmApproval?.status === 'APPROVED'
-                                                                ? { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500' }
-                                                                : inv.pmApproval?.status === 'REJECTED'
-                                                                    ? { bg: 'bg-rose-50', text: 'text-rose-700', dot: 'bg-rose-500' }
-                                                                    : { bg: 'bg-slate-100', text: 'text-slate-500', dot: 'bg-slate-400' };
-                                                            return (
-                                                                <tr key={inv.id} className="border-t border-slate-50 hover:bg-slate-50/50 transition-colors">
-                                                                    <td className="pl-5 py-3.5">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-9 h-9 rounded-xl bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-100/50 flex items-center justify-center font-bold text-teal-600 text-[10px] shrink-0">
-                                                                                {inv.vendorName?.substring(0, 2).toUpperCase() || 'NA'}
-                                                                            </div>
-                                                                            <div className="min-w-0">
-                                                                                <p className="font-bold text-slate-800 text-sm truncate">{inv.invoiceNumber || inv.id?.slice(0, 8)}</p>
-                                                                                <p className="text-[10px] text-slate-400 truncate">
-                                                                                    {inv.vendorCode && <span className="font-mono text-teal-500 font-semibold">{inv.vendorCode}</span>}
-                                                                                    {inv.vendorCode && ' · '}{inv.vendorName || 'Unknown'}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td className="text-sm font-bold text-slate-700">₹{Number(inv.amount || 0).toLocaleString('en-IN')}</td>
-                                                                    <td className="text-xs text-slate-400">{inv.date || '—'}</td>
-                                                                    <td>
-                                                                        <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-lg ${sc.bg} ${sc.text}`}>
-                                                                            <span className={`w-1.5 h-1.5 rounded-full ${sc.dot}`} />
+                                        {loading ? (
+                                            <div className="flex flex-col items-center gap-3 py-16">
+                                                <div className="w-8 h-8 border-[3px] border-teal-200 border-t-teal-600 rounded-full animate-spin" />
+                                                <p className="text-xs text-slate-400 font-medium">Loading invoices...</p>
+                                            </div>
+                                        ) : recentInvoices.length > 0 ? (
+                                            <div className="divide-y divide-slate-50">
+                                                {recentInvoices.map((inv) => {
+                                                    const sc = getStatus(inv.status);
+                                                    const pmSt = inv.pmApproval?.status;
+                                                    const pmSc = pmSt === 'APPROVED'
+                                                        ? { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', label: 'Approved' }
+                                                        : pmSt === 'REJECTED'
+                                                            ? { bg: 'bg-rose-50', text: 'text-rose-700', dot: 'bg-rose-500', label: 'Rejected' }
+                                                            : pmSt === 'INFO_REQUESTED'
+                                                                ? { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500', label: 'Re-check' }
+                                                                : { bg: 'bg-slate-100', text: 'text-slate-500', dot: 'bg-slate-400', label: pmSt || 'Pending' };
+                                                    const fmtDate = (d) => {
+                                                        if (!d) return '—';
+                                                        const dt = new Date(d);
+                                                        return `${dt.getDate()}-${dt.getMonth() + 1}-${dt.getFullYear()}`;
+                                                    };
+                                                    return (
+                                                        <div key={inv.id} className="px-5 py-3.5 hover:bg-slate-50/60 transition-colors">
+                                                            <div className="flex items-center gap-3">
+                                                                {/* Avatar */}
+                                                                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/50 flex items-center justify-center font-bold text-teal-600 text-[10px] shrink-0">
+                                                                    {inv.vendorName?.substring(0, 2).toUpperCase() || 'NA'}
+                                                                </div>
+                                                                {/* Invoice + Vendor */}
+                                                                <div className="flex-1 min-w-0">
+                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                        <p className="font-bold text-slate-800 text-sm">{inv.invoiceNumber || inv.id?.slice(0, 10)}</p>
+                                                                        <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md ${sc.bg} ${sc.text}`}>
+                                                                            <span className={`w-1 h-1 rounded-full ${sc.dot}`} />
                                                                             {inv.status?.replace(/_/g, ' ')}
                                                                         </span>
-                                                                    </td>
-                                                                    <td className="pr-5">
-                                                                        <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-lg ${pmSc.bg} ${pmSc.text}`}>
-                                                                            <span className={`w-1.5 h-1.5 rounded-full ${pmSc.dot}`} />
-                                                                            {inv.pmApproval?.status || 'N/A'}
-                                                                        </span>
-                                                                    </td>
-                                                                    <td className="pr-5">
-                                                                        <LifecycleProgressTracker
-                                                                            invoice={inv}
-                                                                            options={{
-                                                                                className: "rounded-xl border border-slate-200 dark:border-slate-800",
-                                                                                showConnectorLines: true,
-                                                                                highlightActive: true,
-                                                                                showProgressBar: true,
-                                                                                compact: false
-                                                                            }}
-                                                                        />
-                                                                    </td>
-                                                                </tr>
-                                                            );
-                                                        })
-                                                    ) : (
-                                                        <tr><td colSpan={6} className="py-16 text-center">
-                                                            <div className="flex flex-col items-center gap-3">
-                                                                <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center">
-                                                                    <Icon name="Inbox" size={24} className="text-slate-300" />
+                                                                    </div>
+                                                                    <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                                                                        {inv.vendorCode && <span className="font-mono text-teal-500 font-semibold">{inv.vendorCode}</span>}
+                                                                        {inv.vendorCode && ' · '}{inv.vendorName || 'Unknown Vendor'}
+                                                                    </p>
                                                                 </div>
-                                                                <p className="text-sm font-medium text-slate-400">No recent activity</p>
+                                                                {/* Right side: amount + date + pm */}
+                                                                <div className="flex flex-col items-end gap-1 shrink-0 text-right">
+                                                                    <p className="text-sm font-black text-slate-800">₹{Number(inv.amount || 0).toLocaleString('en-IN')}</p>
+                                                                    <p className="text-[10px] text-slate-400">{fmtDate(inv.date)}</p>
+                                                                    <span className={`inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md ${pmSc.bg} ${pmSc.text}`}>
+                                                                        <span className={`w-1 h-1 rounded-full ${pmSc.dot}`} />
+                                                                        PM: {pmSc.label}
+                                                                    </span>
+                                                                </div>
                                                             </div>
-                                                        </td></tr>
-                                                    )}
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        ) : (
+                                            <div className="flex flex-col items-center gap-3 py-16">
+                                                <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center">
+                                                    <Icon name="Inbox" size={24} className="text-slate-300" />
+                                                </div>
+                                                <p className="text-sm font-medium text-slate-400">No recent activity</p>
+                                            </div>
+                                        )}
                                     </motion.div>
                                 )}
                             </AnimatePresence>
